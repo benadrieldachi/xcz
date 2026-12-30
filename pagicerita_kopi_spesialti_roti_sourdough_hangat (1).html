@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagiCerita — Kopi Spesialti & Roti Sourdough Hangat</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F2',
+            creamSoft: '#FFF3E4',
+            espresso: '#2C1A11',
+            cocoa: '#5C4033',
+            tangerine: '#F97316',
+            tangerineDark: '#EA580C',
+            honey: '#FBBF24',
+            coral: '#FB7185',
+            sage: '#10B981',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            warm: '0 14px 35px -12px rgba(234, 88, 12, 0.22)',
+            card: '0 10px 28px -10px rgba(44, 26, 17, 0.12)',
+            pop: '6px 6px 0px #2C1A11',
+            popSm: '4px 4px 0px #2C1A11',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFF9F2;
+      color: #2C1A11;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(0.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 220px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+    .faq-icon {
+      transition: transform 0.25s ease;
+    }
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-honey/60 selection:text-espresso">
+
+  <!-- Announcement Bar -->
+  <div class="bg-espresso text-cream text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <span>Gunakan kode <button type="button" id="copy-promo-top" class="underline decoration-honey underline-offset-2 font-bold text-honey hover:text-white transition">PAGI15</button> untuk diskon 15% pesanan pertamamu — gratis ongkir di atas Rp 100.000!</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b-2 border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-tangerine text-white flex items-center justify-center border-2 border-espresso shadow-popSm group-hover:-translate-y-0.5 transition">
+          <i data-lucide="sun" class="w-5 h-5"></i>
+        </div>
+        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-espresso">Pagi<span class="text-tangerine">Cerita</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-cocoa">
+        <a href="#menu" class="hover:text-tangerine transition whitespace-nowrap">Menu</a>
+        <a href="#cerita" class="hover:text-tangerine transition whitespace-nowrap">Cerita Kami</a>
+        <a href="#langganan" class="hover:text-tangerine transition whitespace-nowrap">Paket Langganan</a>
+        <a href="#ulasan" class="hover:text-tangerine transition whitespace-nowrap">Ulasan</a>
+        <a href="#faq" class="hover:text-tangerine transition whitespace-nowrap">Tanya Jawab</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button" id="open-cart-btn" aria-label="Buka keranjang belanja"
+          class="relative inline-flex items-center gap-2 bg-honey hover:bg-amber-300 text-espresso font-bold text-sm px-4 py-2.5 rounded-full border-2 border-espresso shadow-popSm active:translate-y-0.5 transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold rounded-full bg-espresso text-cream">0</span>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Menu navigasi"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border-2 border-espresso bg-white text-espresso">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-nav" class="hidden md:hidden border-t-2 border-espresso/10 bg-cream px-4 py-4 space-y-2">
+      <a href="#menu" class="mobile-link block py-2 px-3 rounded-xl font-semibold text-espresso hover:bg-creamSoft">Menu</a>
+      <a href="#cerita" class="mobile-link block py-2 px-3 rounded-xl font-semibold text-espresso hover:bg-creamSoft">Cerita Kami</a>
+      <a href="#langganan" class="mobile-link block py-2 px-3 rounded-xl font-semibold text-espresso hover:bg-creamSoft">Paket Langganan</a>
+      <a href="#ulasan" class="mobile-link block py-2 px-3 rounded-xl font-semibold text-espresso hover:bg-creamSoft">Ulasan</a>
+      <a href="#faq" class="mobile-link block py-2 px-3 rounded-xl font-semibold text-espresso hover:bg-creamSoft">Tanya Jawab</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+      <!-- Expressive warm blobs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-honey/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-20 -right-24 w-80 h-80 rounded-full bg-tangerine/20 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-creamSoft border-2 border-espresso/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-tangerineDark">
+              <i data-lucide="sparkles" class="w-4 h-4 text-tangerine"></i>
+              <span>Dipanggang &amp; diseduh segar setiap pagi</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-tight text-espresso">
+              Awali harimu dengan rasa yang
+              <span class="relative inline-block">
+                <span class="relative z-10 text-tangerine">hangat &amp; cerah</span>
+                <span class="absolute left-0 bottom-1.5 w-full h-3 bg-honey/60 -z-0 rounded-full"></span>
+              </span>
+              di setiap tegukan.
+            </h1>
+
+            <p class="text-base sm:text-lg text-cocoa leading-relaxed max-w-xl">
+              Kopi spesialti dari petani Nusantara berpadu dengan roti sourdough fermentasi 24 jam. Dipesan sekarang, diantar hangat tepat sebelum aktivitas pertamamu dimulai.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#menu"
+                class="inline-flex items-center gap-2 bg-tangerine hover:bg-tangerineDark text-white font-bold px-6 py-3.5 rounded-full border-2 border-espresso shadow-pop hover:-translate-y-0.5 active:translate-y-0.5 transition">
+                <span>Jelajahi Menu</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#langganan"
+                class="inline-flex items-center gap-2 bg-white hover:bg-creamSoft text-espresso font-bold px-6 py-3.5 rounded-full border-2 border-espresso shadow-popSm hover:-translate-y-0.5 transition">
+                <i data-lucide="calendar-heart" class="w-4 h-4 text-tangerine"></i>
+                <span>Atur Langganan</span>
+              </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t-2 border-dashed border-espresso/15 max-w-lg">
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-espresso">4,9/5</div>
+                <div class="text-xs sm:text-sm text-cocoa font-medium">Dari 2.400+ ulasan</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-tangerine">100%</div>
+                <div class="text-xs sm:text-sm text-cocoa font-medium">Biji kopi lokal</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-3xl text-espresso">24 Jam</div>
+                <div class="text-xs sm:text-sm text-cocoa font-medium">Fermentasi alami</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-[2rem] border-2 border-espresso bg-white p-2.5 sm:p-3 shadow-pop">
+              <div class="overflow-hidden rounded-[1.5rem] aspect-[16/10] bg-creamSoft">
+                <img src="./images/hero.jpg"
+                  alt="Secangkir latte hangat dan croissant panggang renyah di meja kayu bermandikan cahaya pagi"
+                  class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <!-- Floating Card -->
+            <div class="animate-float sm:absolute sm:-bottom-6 sm:-left-6 mt-4 sm:mt-0 bg-white border-2 border-espresso rounded-2xl p-3.5 shadow-popSm flex items-center gap-3 max-w-xs">
+              <div class="w-11 h-11 rounded-xl bg-honey flex items-center justify-center shrink-0 border-2 border-espresso">
+                <i data-lucide="flame" class="w-5 h-5 text-espresso"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-tangerine">Favorit Minggu Ini</div>
+                <div class="font-bold text-sm text-espresso truncate">Paket Pagi Cerah</div>
+                <div class="text-xs text-cocoa">Hemat Rp 11.000 setiap order</div>
+              </div>
+              <button type="button" data-quick-add="paket-pagi"
+                class="shrink-0 bg-espresso text-cream text-xs font-bold px-3 py-2 rounded-full hover:bg-tangerine transition">
+                + Beli
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expressive Marquee Strip -->
+    <div class="bg-tangerine text-white border-y-2 border-espresso py-3.5 overflow-hidden">
+      <div class="marquee-track font-display font-extrabold text-sm sm:text-base tracking-wide uppercase">
+        <div class="flex items-center gap-8 px-4">
+          <span class="flex items-center gap-2"><i data-lucide="coffee" class="w-4 h-4 text-honey"></i> Biji Kopi Nusantara</span>
+          <span class="flex items-center gap-2"><i data-lucide="croissant" class="w-4 h-4 text-honey"></i> Sourdough Hangat</span>
+          <span class="flex items-center gap-2"><i data-lucide="leaf" class="w-4 h-4 text-honey"></i> Gula Aren Organik</span>
+          <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-honey"></i> Pengiriman Pagi Kilat</span>
+          <span class="flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-honey"></i> Dibuat Tanpa Pengawet</span>
+        </div>
+        <div class="flex items-center gap-8 px-4" aria-hidden="true">
+          <span class="flex items-center gap-2"><i data-lucide="coffee" class="w-4 h-4 text-honey"></i> Biji Kopi Nusantara</span>
+          <span class="flex items-center gap-2"><i data-lucide="croissant" class="w-4 h-4 text-honey"></i> Sourdough Hangat</span>
+          <span class="flex items-center gap-2"><i data-lucide="leaf" class="w-4 h-4 text-honey"></i> Gula Aren Organik</span>
+          <span class="flex items-center gap-2"><i data-lucide="truck" class="w-4 h-4 text-honey"></i> Pengiriman Pagi Kilat</span>
+          <span class="flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-honey"></i> Dibuat Tanpa Pengawet</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-block bg-honey/40 border border-espresso/20 text-espresso text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Menu Andalan</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-espresso tracking-tight">Pilih teman pagimu hari ini</h2>
+            <p class="text-cocoa">Semua menu diracik dadakan saat pesanan masuk. Klik ikon hati untuk menyimpan menu favoritmu.</p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-2" id="filter-bar">
+            <button type="button" data-filter="Semua" class="filter-btn active px-4 py-2 rounded-full text-sm font-bold border-2 border-espresso bg-espresso text-cream transition">Semua</button>
+            <button type="button" data-filter="Kopi & Minuman" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border-2 border-espresso bg-white text-espresso hover:bg-creamSoft transition">Kopi &amp; Minuman</button>
+            <button type="button" data-filter="Roti & Pastry" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border-2 border-espresso bg-white text-espresso hover:bg-creamSoft transition">Roti &amp; Pastry</button>
+            <button type="button" data-filter="Paket Hemat" class="filter-btn px-4 py-2 rounded-full text-sm font-bold border-2 border-espresso bg-white text-espresso hover:bg-creamSoft transition">Paket Hemat</button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Cerita Kami & Interactive Mood Picker -->
+    <section id="cerita" class="py-16 sm:py-24 bg-creamSoft/80 border-y-2 border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <span class="inline-block bg-white border border-espresso/20 text-tangerineDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Kenapa PagiCerita</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-espresso tracking-tight">Bukan sekadar kopi, tapi ritual pagi yang bikin tersenyum</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white border-2 border-espresso rounded-3xl p-7 shadow-popSm hover:-translate-y-1 transition">
+            <div class="w-12 h-12 rounded-2xl bg-honey flex items-center justify-center border-2 border-espresso mb-5">
+              <i data-lucide="sprout" class="w-6 h-6 text-espresso"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-espresso mb-2">Bahan Lokal Terkurasi</h3>
+            <p class="text-sm sm:text-base text-cocoa leading-relaxed">Biji arabika Gayo dan Flores dipanen langsung bersama mitra petani dengan harga adil dan profil sangrai manis alami.</p>
+          </div>
+
+          <div class="bg-white border-2 border-espresso rounded-3xl p-7 shadow-popSm hover:-translate-y-1 transition">
+            <div class="w-12 h-12 rounded-2xl bg-tangerine text-white flex items-center justify-center border-2 border-espresso mb-5">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-espresso mb-2">Fermentasi Pelan 24 Jam</h3>
+            <p class="text-sm sm:text-base text-cocoa leading-relaxed">Setiap roti sourdough kami difermentasi perlahan tanpa ragi instan agar kulitnya renyah keemasan dan ramah di perut.</p>
+          </div>
+
+          <div class="bg-white border-2 border-espresso rounded-3xl p-7 shadow-popSm hover:-translate-y-1 transition">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-400 text-espresso flex items-center justify-center border-2 border-espresso mb-5">
+              <i data-lucide="recycle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-espresso mb-2">Kemasan Hangat &amp; Ramah</h3>
+            <p class="text-sm sm:text-base text-cocoa leading-relaxed">Menggunakan kertas kraft food-grade dan cup yang mudah didaur ulang, menjaga suhu minuman tetap pas sampai di tanganmu.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Mood Recommender -->
+        <div class="bg-espresso text-cream rounded-[2rem] p-6 sm:p-10 border-2 border-espresso shadow-pop grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-flex items-center gap-1.5 bg-honey text-espresso text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Rekomendasi Cepat
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">Lagi butuh suasana pagi seperti apa?</h3>
+            <p class="text-cream/80 text-sm sm:text-base">Pilih mood pagimu, dan kami carikan pasangan kopi &amp; roti paling cocok untukmu.</p>
+            <div class="flex flex-wrap gap-2.5" id="mood-buttons">
+              <button type="button" data-mood="semangat" class="mood-btn active px-4 py-2.5 rounded-full text-sm font-bold border-2 border-honey bg-honey text-espresso transition">Butuh Semangat</button>
+              <button type="button" data-mood="santai" class="mood-btn px-4 py-2.5 rounded-full text-sm font-bold border-2 border-cream/30 bg-transparent text-cream hover:border-honey transition">Santai &amp; Nyaman</button>
+              <button type="button" data-mood="segar" class="mood-btn px-4 py-2.5 rounded-full text-sm font-bold border-2 border-cream/30 bg-transparent text-cream hover:border-honey transition">Segar Berenergi</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div id="mood-result" class="bg-cream text-espresso rounded-2xl p-4 sm:p-5 border-2 border-honey flex flex-col sm:flex-row gap-4 items-center">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscription Calculator Section -->
+    <section id="langganan" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block bg-tangerine/15 border border-tangerine/30 text-tangerineDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Kalkulator Langganan</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-espresso tracking-tight">Hemat lebih banyak dengan kiriman rutin pagi</h2>
+            <p class="text-cocoa leading-relaxed">Atur sendiri jadwal dan porsi sesuai kebutuhan rumah atau kantormu. Bebas jeda atau ubah kapan saja tanpa biaya tambahan.</p>
+
+            <ul class="space-y-3 pt-2 text-sm sm:text-base text-espresso font-medium">
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                <span>Pengiriman terjadwal pukul 06.30 – 08.30</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                <span>Diskon otomatis hingga 22% untuk paket bulanan</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-4 h-4"></i></span>
+                <span>Gratis catatan ucapan &amp; pilihan tingkat gula</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border-2 border-espresso rounded-[2rem] p-6 sm:p-8 shadow-pop space-y-6">
+            <!-- Cycle Toggle -->
+            <div>
+              <label class="block text-sm font-bold text-espresso mb-2.5">Periode Langganan</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-plan="mingguan" class="plan-btn py-3 px-4 rounded-2xl border-2 border-espresso font-bold text-sm bg-creamSoft text-espresso transition">
+                  Mingguan <span class="block text-xs font-medium text-cocoa">Hemat 10%</span>
+                </button>
+                <button type="button" data-plan="bulanan" class="plan-btn py-3 px-4 rounded-2xl border-2 border-espresso font-bold text-sm bg-tangerine text-white shadow-popSm transition">
+                  Bulanan <span class="block text-xs font-medium text-white/90">Hemat 22% (Populer)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Frequency -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="freq-range" class="text-sm font-bold text-espresso">Frekuensi pengiriman per minggu</label>
+                <span id="freq-label" class="text-sm font-extrabold text-tangerine">3x / minggu</span>
+              </div>
+              <input id="freq-range" type="range" min="2" max="5" step="1" value="3" class="w-full accent-tangerine cursor-pointer" />
+              <div class="flex justify-between text-xs text-cocoa mt-1 font-medium">
+                <span>2x</span><span>3x</span><span>4x</span><span>5x</span>
+              </div>
+            </div>
+
+            <!-- People count -->
+            <div class="flex flex-wrap items-center justify-between gap-4 py-3 border-y-2 border-dashed border-espresso/15">
+              <div>
+                <div class="text-sm font-bold text-espresso">Jumlah penikmat</div>
+                <div class="text-xs text-cocoa">1 cup kopi per orang setiap pengiriman</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" id="people-dec" class="w-9 h-9 rounded-full border-2 border-espresso bg-white hover:bg-creamSoft font-bold text-lg flex items-center justify-center">−</button>
+                <span id="people-count" class="font-display font-extrabold text-xl w-7 text-center">2</span>
+                <button type="button" id="people-inc" class="w-9 h-9 rounded-full border-2 border-espresso bg-white hover:bg-creamSoft font-bold text-lg flex items-center justify-center">+</button>
+              </div>
+            </div>
+
+            <!-- Pastry Toggle -->
+            <label class="flex items-center justify-between gap-4 cursor-pointer select-none bg-creamSoft/70 p-4 rounded-2xl border-2 border-espresso/15">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-honey/60 flex items-center justify-center border border-espresso/30 shrink-0">
+                  <i data-lucide="croissant" class="w-5 h-5 text-espresso"></i>
+                </div>
+                <div>
+                  <div class="font-bold text-sm text-espresso">Tambahkan Roti Sourdough / Croissant</div>
+                  <div class="text-xs text-cocoa">+Rp 22.000 per orang setiap pengiriman</div>
+                </div>
+              </div>
+              <input id="include-pastry" type="checkbox" checked class="w-5 h-5 accent-tangerine cursor-pointer" />
+            </label>
+
+            <!-- Summary -->
+            <div class="bg-cream rounded-2xl p-5 border-2 border-espresso/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-cocoa">Estimasi Total <span id="plan-period-label">per Bulan</span></div>
+                <div class="flex items-baseline gap-2.5 mt-0.5">
+                  <span id="calc-total" class="font-display font-extrabold text-3xl text-espresso">Rp 0</span>
+                  <span id="calc-strike" class="text-sm text-cocoa/70 line-through">Rp 0</span>
+                </div>
+                <div class="text-xs font-semibold text-emerald-700 mt-1" id="calc-savings">Kamu hemat Rp 0</div>
+              </div>
+
+              <button type="button" id="add-plan-btn"
+                class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-tangerine text-cream font-bold px-5 py-3.5 rounded-full transition shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span>Tambahkan Paket</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="ulasan" class="py-16 sm:py-24 bg-creamSoft/80 border-y-2 border-espresso/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
+          <span class="inline-block bg-white border border-espresso/20 text-tangerineDark text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Kata Mereka</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-espresso tracking-tight">Cerita pagi dari pelanggan kami</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-white border-2 border-espresso rounded-3xl p-6 shadow-popSm flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center gap-1 text-honey">
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+              </div>
+              <p class="text-cocoa leading-relaxed text-sm sm:text-base">"Es Kopi Susu Aren-nya wangi banget, manisnya pas dan tidak enek. Sourdough-nya sampai rumah masih hangat dan kulitnya garing!"</p>
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-espresso/10">
+              <div class="w-10 h-10 rounded-full bg-tangerine text-white font-bold flex items-center justify-center border border-espresso">NR</div>
+              <div>
+                <div class="font-bold text-sm text-espresso">Nadia Rahma</div>
+                <div class="text-xs text-cocoa">Desainer Produk • Langganan Bulanan</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border-2 border-espresso rounded-3xl p-6 shadow-popSm flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center gap-1 text-honey">
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+              </div>
+              <p class="text-cocoa leading-relaxed text-sm sm:text-base">"Cold Brew Jeruk Tonic jadi penyelamat waktu kerja pagi. Rasanya segar, ringan, dan langsung bikin fokus sepanjang meeting."</p>
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-espresso/10">
+              <div class="w-10 h-10 rounded-full bg-honey text-espresso font-bold flex items-center justify-center border border-espresso">BP</div>
+              <div>
+                <div class="font-bold text-sm text-espresso">Bima Pratama</div>
+                <div class="text-xs text-cocoa">Arsitek • Pelanggan Setia</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border-2 border-espresso rounded-3xl p-6 shadow-popSm flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center gap-1 text-honey">
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-honey"></i>
+              </div>
+              <p class="text-cocoa leading-relaxed text-sm sm:text-base">"Kemasan rapi, kurir tepat waktu sebelum jam 8 pagi. Anak-anak di rumah juga rebutan croissant menteganya!"</p>
+            </div>
+            <div class="flex items-center gap-3 pt-3 border-t border-espresso/10">
+              <div class="w-10 h-10 rounded-full bg-emerald-400 text-espresso font-bold flex items-center justify-center border border-espresso">SL</div>
+              <div>
+                <div class="font-bold text-sm text-espresso">Sinta Lestari</div>
+                <div class="text-xs text-cocoa">Pemilik Studio Kreatif • Paket Keluarga</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 sm:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-10">
+          <span class="inline-block bg-honey/40 border border-espresso/20 text-espresso text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">Tanya Jawab</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-espresso tracking-tight">Pertanyaan yang sering diajukan</h2>
+        </div>
+
+        <div class="space-y-3.5" id="faq-list">
+          <div class="faq-item open bg-white border-2 border-espresso rounded-2xl overflow-hidden shadow-popSm">
+            <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-espresso">
+              <span>Jam berapa pesanan pagi biasanya diantar?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 shrink-0 text-tangerine"></i>
+            </button>
+            <div class="faq-content px-6 text-sm sm:text-base text-cocoa leading-relaxed">
+              <div class="pb-4">Pengiriman reguler dimulai pukul 06.30 hingga 09.30 pagi setiap hari. Untuk pemesanan sebelum pukul 07.00, roti dipanggang pada kloter subuh agar sampai tetap hangat.</div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white border-2 border-espresso rounded-2xl overflow-hidden shadow-popSm">
+            <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-espresso">
+              <span>Apakah saya bisa memilih tingkat kemanisan atau susu nabati?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 shrink-0 text-tangerine"></i>
+            </button>
+            <div class="faq-content px-6 text-sm sm:text-base text-cocoa leading-relaxed">
+              <div class="pb-4">Bisa banget! Semua minuman tersedia dengan pilihan gula normal, less sugar, atau tanpa gula. Kamu juga bisa menuliskan catatan permintaan oat milk pada halaman konfirmasi pesanan.</div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white border-2 border-espresso rounded-2xl overflow-hidden shadow-popSm">
+            <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-espresso">
+              <span>Kode promo apa saja yang bisa saya coba di halaman ini?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 shrink-0 text-tangerine"></i>
+            </button>
+            <div class="faq-content px-6 text-sm sm:text-base text-cocoa leading-relaxed">
+              <div class="pb-4">Masukkan kode <strong>PAGI15</strong> untuk potongan 15% atau <strong>HEMAT10</strong> untuk potongan 10% langsung di dalam laci keranjang belanjamu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto bg-tangerine border-2 border-espresso rounded-[2.25rem] p-8 sm:p-12 shadow-pop text-white text-center relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">Dapatkan kabar menu musiman &amp; voucher sarapan</h2>
+          <p class="text-white/90 text-sm sm:text-base">Daftar sekali saja, kami kirimkan inspirasi menu hangat setiap awal bulan — tanpa spam.</p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto pt-2" novalidate>
+            <input id="newsletter-email" type="email" placeholder="nama@emailkamu.com" required
+              class="flex-1 px-5 py-3.5 rounded-full border-2 border-espresso text-espresso font-medium placeholder:text-cocoa/60 focus:outline-none focus:ring-2 focus:ring-honey" />
+            <button type="submit" class="bg-espresso hover:bg-cocoa text-cream font-bold px-6 py-3.5 rounded-full transition shrink-0">
+              Langganan
+            </button>
+          </form>
+          <p id="newsletter-feedback" class="text-sm font-semibold min-h-[20px]"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-espresso text-cream py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-cream/15">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-tangerine text-white flex items-center justify-center">
+            <i data-lucide="sun" class="w-5 h-5"></i>
+          </div>
+          <span class="font-display font-extrabold text-xl">Pagi<span class="text-honey">Cerita</span></span>
+        </div>
+        <p class="text-sm text-cream/75 leading-relaxed">Menghadirkan kehangatan kopi Nusantara dan roti panggang segar setiap pagi langsung ke depan pintumu.</p>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm uppercase tracking-wider text-honey mb-3">Jelajahi</h3>
+        <ul class="space-y-2 text-sm text-cream/80">
+          <li><a href="#menu" class="hover:text-white transition">Menu Andalan</a></li>
+          <li><a href="#cerita" class="hover:text-white transition">Cerita Kami</a></li>
+          <li><a href="#langganan" class="hover:text-white transition">Paket Langganan</a></li>
+          <li><a href="#faq" class="hover:text-white transition">Tanya Jawab</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm uppercase tracking-wider text-honey mb-3">Jam Operasional</h3>
+        <ul class="space-y-2 text-sm text-cream/80">
+          <li>Senin – Jumat: 06.30 – 19.00</li>
+          <li>Sabtu – Minggu: 07.00 – 20.00</li>
+          <li>Pengiriman Pagi: 06.30 – 09.30</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-sm uppercase tracking-wider text-honey mb-3">Kontak (Contoh)</h3>
+        <ul class="space-y-2 text-sm text-cream/80">
+          <li>halo@pagicerita.example</li>
+          <li>Jl. Mentari Pagi No. 18</li>
+          <li>Template landing page interaktif</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-cream/60">
+      <span>&copy; 2026 PagiCerita. Contoh template landing page produk interaktif.</span>
+      <span>Dibuat dengan rasa hangat.</span>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="cart-backdrop" class="drawer-backdrop absolute inset-0 bg-espresso/50 backdrop-blur-[2px] opacity-0"></div>
+    <aside id="cart-panel" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-cream border-l-2 border-espresso flex flex-col translate-x-full shadow-2xl">
+      <div class="px-5 py-4 border-b-2 border-espresso/15 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-tangerine"></i>
+          <h2 class="font-display font-extrabold text-lg text-espresso">Keranjang Kamu</h2>
+        </div>
+        <button type="button" id="close-cart-btn" aria-label="Tutup keranjang" class="w-9 h-9 rounded-full border-2 border-espresso bg-creamSoft hover:bg-honey flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="p-5 bg-white border-t-2 border-espresso/15 space-y-4">
+        <!-- Promo Code -->
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" placeholder="Kode promo (mis. PAGI15)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-espresso/20 text-sm font-medium focus:outline-none focus:border-tangerine uppercase" />
+          <button type="button" id="apply-promo-btn" class="px-4 py-2.5 rounded-xl bg-creamSoft hover:bg-honey border-2 border-espresso text-sm font-bold text-espresso transition">
+            Pakai
+          </button>
+        </div>
+        <p id="promo-status" class="text-xs font-semibold -mt-2 min-h-[16px]"></p>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-cocoa"><span>Subtotal</span><span id="cart-subtotal">Rp 0</span></div>
+          <div class="flex justify-between text-emerald-700 font-semibold hidden" id="discount-row"><span>Diskon Promo</span><span id="cart-discount">-Rp 0</span></div>
+          <div class="flex justify-between text-cocoa"><span>Ongkos Kirim</span><span id="cart-shipping">Rp 0</span></div>
+          <div class="flex justify-between font-display font-extrabold text-lg text-espresso pt-2 border-t border-dashed border-espresso/20">
+            <span>Total</span><span id="cart-total">Rp 0</span>
+          </div>
+        </div>
+
+        <button type="button" id="checkout-btn" disabled
+          class="w-full py-3.5 rounded-full bg-tangerine hover:bg-tangerineDark disabled:bg-espresso/20 disabled:text-espresso/45 disabled:border-espresso/20 disabled:shadow-none text-white font-bold border-2 border-espresso shadow-popSm transition">
+          Lanjut Pesan (Simulasi)
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Confirmation Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-sm">
+    <div class="bg-cream border-2 border-espresso rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-pop text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-400 border-2 border-espresso flex items-center justify-center">
+        <i data-lucide="check-circle-2" class="w-9 h-9 text-espresso"></i>
+      </div>
+      <h3 class="font-display font-extrabold text-2xl text-espresso">Pesanan Simulasi Berhasil!</h3>
+      <p class="text-sm text-cocoa leading-relaxed">
+        Nomor pesanan <strong id="order-number" class="text-espresso">PC-0000</strong> telah tercatat dengan total <strong id="order-total-modal" class="text-tangerineDark">Rp 0</strong>. Ini adalah pratinjau interaktif sehingga tidak ada pembayaran sungguhan yang dilakukan.
+      </p>
+      <button type="button" id="close-modal-btn" class="w-full py-3 rounded-full bg-espresso hover:bg-tangerine text-cream font-bold transition">
+        Selesai &amp; Kembali
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-espresso text-cream text-sm font-semibold px-5 py-3 rounded-full border-2 border-honey shadow-lg flex items-center gap-2">
+      <i data-lucide="check" class="w-4 h-4 text-honey"></i>
+      <span id="toast-text">Ditambahkan ke keranjang</span>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'kopi-aren',
+        name: 'Es Kopi Susu Aren',
+        category: 'Kopi & Minuman',
+        price: 28000,
+        rating: '4,9',
+        tag: 'Terlaris',
+        tagColor: 'bg-honey text-espresso',
+        desc: 'Espresso house blend dengan susu segar dan gula aren organik yang lembut di lidah.',
+        image: './images/kopi-aren.jpg'
+      },
+      {
+        id: 'sourdough-loaf',
+        name: 'Sourdough Country Loaf',
+        category: 'Roti & Pastry',
+        price: 48000,
+        rating: '4,9',
+        tag: 'Segar',
+        tagColor: 'bg-emerald-300 text-espresso',
+        desc: 'Roti fermentasi alami 24 jam berkulit renyah keemasan dengan tekstur dalam lembut.',
+        image: './images/sourdough.jpg'
+      },
+      {
+        id: 'cold-brew-jeruk',
+        name: 'Cold Brew Jeruk Tonic',
+        category: 'Kopi & Minuman',
+        price: 32000,
+        rating: '4,8',
+        tag: 'Segar Pagi',
+        tagColor: 'bg-orange-200 text-espresso',
+        desc: 'Seduhan dingin 14 jam berpadu air tonik berkilau dan irisan jeruk segar yang cerah.',
+        image: './images/cold-brew.jpg'
+      },
+      {
+        id: 'paket-pagi',
+        name: 'Paket Pagi Cerah',
+        category: 'Paket Hemat',
+        price: 65000,
+        oldPrice: 76000,
+        rating: '5,0',
+        tag: 'Hemat 14%',
+        tagColor: 'bg-coral text-white',
+        desc: '1 Latte Hangat + 1 Croissant Mentega + 2 potong Sourdough panggang dengan selai jeruk.',
+        image: './images/hero.jpg'
+      },
+      {
+        id: 'croissant-mentega',
+        name: 'Croissant Mentega Lapis',
+        category: 'Roti & Pastry',
+        price: 24000,
+        rating: '4,8',
+        tag: 'Favorit',
+        tagColor: 'bg-amber-200 text-espresso',
+        desc: 'Lipatan mentega wangi yang renyah di luar dan empuk berlapis di bagian dalam.',
+        image: './images/sourdough.jpg'
+      },
+      {
+        id: 'latte-hangat',
+        name: 'Cafe Latte Pagi Hangat',
+        category: 'Kopi & Minuman',
+        price: 30000,
+        rating: '4,9',
+        tag: 'Klasik',
+        tagColor: 'bg-creamSoft text-espresso',
+        desc: 'Microfoam susu creamy di atas double shot arabika Gayo bernada karamel & kacang.',
+        image: './images/hero.jpg'
+      }
+    ];
+
+    const MOOD_MATCHES = {
+      semangat: {
+        productId: 'kopi-aren',
+        title: 'Es Kopi Susu Aren',
+        reason: 'Dorongan espresso mantap berpadu manis lembut gula aren untuk langsung menghidupkan fokus pagimu.'
+      },
+      santai: {
+        productId: 'paket-pagi',
+        title: 'Paket Pagi Cerah',
+        reason: 'Kombinasi latte hangat dan roti panggang mentega paling pas dinikmati pelan di dekat jendela.'
+      },
+      segar: {
+        productId: 'cold-brew-jeruk',
+        title: 'Cold Brew Jeruk Tonic',
+        reason: 'Sensasi sitrus cerah dan soda dingin membuat pagi yang terik terasa ringan dan berenergi.'
+      }
+    };
+
+    const PROMO_CODES = {
+      PAGI15: 0.15,
+      HEMAT10: 0.10
+    };
+
+    const state = {
+      filter: 'Semua',
+      mood: 'semangat',
+      favorites: {},
+      cart: [],
+      promoCode: null,
+      calc: {
+        plan: 'bulanan',
+        freq: 3,
+        people: 2,
+        includePastry: true
+      }
+    };
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function addToCart(productObj) {
+      const existing = state.cart.find(item => item.id === productObj.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...productObj, qty: 1 });
+      }
+      renderCart();
+      showToast(`${productObj.name} ditambahkan`);
+    }
+
+    function addProductById(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (prod) addToCart(prod);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const list = state.filter === 'Semua'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === state.filter);
+
+      grid.innerHTML = list.map(item => {
+        const isFav = Boolean(state.favorites[item.id]);
+        return `
+          <article class="bg-white border-2 border-espresso rounded-3xl overflow-hidden shadow-popSm hover:-translate-y-1 transition flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-creamSoft border-b-2 border-espresso">
+              <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 text-xs font-extrabold px-3 py-1 rounded-full border border-espresso/40 ${item.tagColor}">${item.tag}</span>
+              <button type="button" data-fav="${item.id}" aria-label="Simpan ${item.name} ke favorit"
+                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 border-2 border-espresso flex items-center justify-center hover:scale-105 transition">
+                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-coral text-coral' : 'text-espresso'}"></i>
+              </button>
+            </div>
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-tangerine">${item.category}</div>
+                  <h3 class="font-display font-bold text-lg text-espresso leading-snug">${item.name}</h3>
+                </div>
+                <div class="flex items-center gap-1 text-xs font-bold bg-creamSoft px-2 py-1 rounded-full border border-espresso/15 shrink-0">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-honey text-honey"></i>
+                  <span>${item.rating}</span>
+                </div>
+              </div>
+              <p class="text-sm text-cocoa leading-relaxed flex-1">${item.desc}</p>
+              <div class="pt-3 border-t border-dashed border-espresso/15 flex items-center justify-between gap-3">
+                <div>
+                  ${item.oldPrice ? `<div class="text-xs text-cocoa/60 line-through">${formatRupiah(item.oldPrice)}</div>` : ''}
+                  <div class="font-display font-extrabold text-lg text-espresso">${formatRupiah(item.price)}</div>
+                </div>
+                <button type="button" data-add="${item.id}"
+                  class="inline-flex items-center gap-1.5 bg-espresso hover:bg-tangerine text-cream text-sm font-bold px-4 py-2.5 rounded-full transition">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Tambah</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderMood() {
+      const match = MOOD_MATCHES[state.mood];
+      const prod = PRODUCTS.find(p => p.id === match.productId);
+      const container = document.getElementById('mood-result');
+      container.innerHTML = `
+        <img src="${prod.image}" alt="${prod.name}" class="w-full sm:w-28 h-36 sm:h-28 object-cover rounded-xl border-2 border-espresso shrink-0" />
+        <div class="space-y-1.5 flex-1 text-center sm:text-left">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-tangerine">Cocok Untukmu</div>
+          <div class="font-display font-bold text-lg text-espresso">${match.title}</div>
+          <p class="text-xs sm:text-sm text-cocoa leading-relaxed">${match.reason}</p>
+          <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+            <span class="font-extrabold text-espresso">${formatRupiah(prod.price)}</span>
+            <button type="button" data-quick-add="${prod.id}" class="bg-tangerine hover:bg-tangerineDark text-white text-xs font-bold px-4 py-2 rounded-full border border-espresso transition">
+              + Masukkan Keranjang
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function calculateSubscription() {
+      const { plan, freq, people, includePastry } = state.calc;
+      const weeks = plan === 'bulanan' ? 4 : 1;
+      const discountRate = plan === 'bulanan' ? 0.22 : 0.10;
+      const cupPrice = 28000;
+      const pastryPrice = includePastry ? 22000 : 0;
+      const normalTotal = (cupPrice + pastryPrice) * people * freq * weeks;
+      const finalTotal = Math.round((normalTotal * (1 - discountRate)) / 1000) * 1000;
+      const savings = normalTotal - finalTotal;
+
+      document.getElementById('freq-label').textContent = `${freq}x / minggu`;
+      document.getElementById('people-count').textContent = String(people);
+      document.getElementById('plan-period-label').textContent = plan === 'bulanan' ? 'per Bulan (4 minggu)' : 'per Minggu';
+      document.getElementById('calc-total').textContent = formatRupiah(finalTotal);
+      document.getElementById('calc-strike').textContent = formatRupiah(normalTotal);
+      document.getElementById('calc-savings').textContent = `Kamu hemat ${formatRupiah(savings)} (${Math.round(discountRate * 100)}%)`;
+
+      return { finalTotal, plan, freq, people, includePastry };
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-badge').textContent = String(count);
+
+      const container = document.getElementById('cart-items');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-6 space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-creamSoft border-2 border-espresso/20 flex items-center justify-center">
+              <i data-lucide="coffee" class="w-8 h-8 text-tangerine"></i>
+            </div>
+            <p class="font-display font-bold text-lg text-espresso">Keranjangmu masih kosong</p>
+            <p class="text-sm text-cocoa">Yuk pilih kopi hangat atau roti sourdough favoritmu dulu.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        container.innerHTML = state.cart.map(item => `
+          <div class="bg-white border-2 border-espresso/20 rounded-2xl p-3 flex items-center gap-3">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover border border-espresso/20 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm text-espresso truncate">${item.name}</div>
+              <div class="text-xs font-semibold text-tangerineDark mt-0.5">${formatRupiah(item.price)}</div>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" data-cart-dec="${item.id}" class="w-6 h-6 rounded-full border border-espresso/40 text-xs font-bold hover:bg-creamSoft">−</button>
+                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button type="button" data-cart-inc="${item.id}" class="w-6 h-6 rounded-full border border-espresso/40 text-xs font-bold hover:bg-creamSoft">+</button>
+              </div>
+            </div>
+            <button type="button" data-cart-rm="${item.id}" aria-label="Hapus ${item.name}" class="p-1.5 text-cocoa/60 hover:text-coral transition">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `).join('');
+        checkoutBtn.disabled = false;
+      }
+
+      const subtotal = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const rate = state.promoCode && PROMO_CODES[state.promoCode] ? PROMO_CODES[state.promoCode] : 0;
+      const discount = Math.round(subtotal * rate);
+      const afterDiscount = subtotal - discount;
+      const shipping = subtotal === 0 ? 0 : (afterDiscount >= 100000 ? 0 : 12000);
+      const total = afterDiscount + shipping;
+
+      document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+      const discRow = document.getElementById('discount-row');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('cart-discount').textContent = '-' + formatRupiah(discount);
+      } else {
+        discRow.classList.add('hidden');
+      }
+      document.getElementById('cart-shipping').textContent = subtotal > 0 && shipping === 0 ? 'GRATIS' : formatRupiah(shipping);
+      document.getElementById('cart-total').textContent = formatRupiah(total);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      const panel = document.getElementById('cart-panel');
+      drawer.classList.remove('hidden');
+      drawer.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      const panel = document.getElementById('cart-panel');
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+        drawer.setAttribute('aria-hidden', 'true');
+      }, 280);
+    }
+
+    // Event Delegation
+    document.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        addProductById(addBtn.dataset.add);
+        return;
+      }
+
+      const quickAdd = e.target.closest('[data-quick-add]');
+      if (quickAdd) {
+        addProductById(quickAdd.dataset.quickAdd);
+        openCart();
+        return;
+      }
+
+      const favBtn = e.target.closest('[data-fav]');
+      if (favBtn) {
+        const id = favBtn.dataset.fav;
+        state.favorites[id] = !state.favorites[id];
+        renderProducts();
+        showToast(state.favorites[id] ? 'Disimpan ke favorit' : 'Dihapus dari favorit');
+        return;
+      }
+
+      const incBtn = e.target.closest('[data-cart-inc]');
+      if (incBtn) {
+        const item = state.cart.find(i => i.id === incBtn.dataset.cartInc);
+        if (item) { item.qty += 1; renderCart(); }
+        return;
+      }
+
+      const decBtn = e.target.closest('[data-cart-dec]');
+      if (decBtn) {
+        const item = state.cart.find(i => i.id === decBtn.dataset.cartDec);
+        if (item) {
+          item.qty -= 1;
+          if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== item.id);
+          renderCart();
+        }
+        return;
+      }
+
+      const rmBtn = e.target.closest('[data-cart-rm]');
+      if (rmBtn) {
+        state.cart = state.cart.filter(i => i.id !== rmBtn.dataset.cartRm);
+        renderCart();
+        return;
+      }
+    });
+
+    // Filters
+    document.getElementById('filter-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-espresso', 'text-cream');
+        b.classList.add('bg-white', 'text-espresso');
+      });
+      btn.classList.add('bg-espresso', 'text-cream');
+      btn.classList.remove('bg-white', 'text-espresso');
+      renderProducts();
+    });
+
+    // Mood buttons
+    document.getElementById('mood-buttons').addEventListener('click', (e) => {
+      const btn = e.target.closest('.mood-btn');
+      if (!btn) return;
+      state.mood = btn.dataset.mood;
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        b.classList.remove('bg-honey', 'text-espresso', 'border-honey');
+        b.classList.add('bg-transparent', 'text-cream', 'border-cream/30');
+      });
+      btn.classList.add('bg-honey', 'text-espresso', 'border-honey');
+      btn.classList.remove('bg-transparent', 'text-cream', 'border-cream/30');
+      renderMood();
+    });
+
+    // Calculator controls
+    document.querySelectorAll('.plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.calc.plan = btn.dataset.plan;
+        document.querySelectorAll('.plan-btn').forEach(b => {
+          b.classList.remove('bg-tangerine', 'text-white', 'shadow-popSm');
+          b.classList.add('bg-creamSoft', 'text-espresso');
+        });
+        btn.classList.add('bg-tangerine', 'text-white', 'shadow-popSm');
+        btn.classList.remove('bg-creamSoft', 'text-espresso');
+        calculateSubscription();
+      });
+    });
+
+    document.getElementById('freq-range').addEventListener('input', (e) => {
+      state.calc.freq = Number(e.target.value);
+      calculateSubscription();
+    });
+
+    document.getElementById('people-dec').addEventListener('click', () => {
+      state.calc.people = Math.max(1, state.calc.people - 1);
+      calculateSubscription();
+    });
+    document.getElementById('people-inc').addEventListener('click', () => {
+      state.calc.people = Math.min(8, state.calc.people + 1);
+      calculateSubscription();
+    });
+    document.getElementById('include-pastry').addEventListener('change', (e) => {
+      state.calc.includePastry = e.target.checked;
+      calculateSubscription();
+    });
+    document.getElementById('add-plan-btn').addEventListener('click', () => {
+      const { finalTotal, plan, freq, people, includePastry } = calculateSubscription();
+      const label = `Langganan ${plan === 'bulanan' ? 'Bulanan' : 'Mingguan'} (${freq}x, ${people} org${includePastry ? ' + Pastry' : ''})`;
+      addToCart({
+        id: `sub-${plan}-${freq}-${people}-${includePastry ? 'p' : 'n'}`,
+        name: label,
+        category: 'Paket Langganan',
+        price: finalTotal,
+        image: './images/hero.jpg'
+      });
+      openCart();
+    });
+
+    // Cart Drawer Controls
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    document.getElementById('cart-backdrop').addEventListener('click', closeCart);
+
+    // Promo
+    document.getElementById('apply-promo-btn').addEventListener('click', () => {
+      const raw = document.getElementById('promo-input').value.trim().toUpperCase();
+      const status = document.getElementById('promo-status');
+      if (PROMO_CODES[raw]) {
+        state.promoCode = raw;
+        status.textContent = `Kode ${raw} aktif! Diskon ${Math.round(PROMO_CODES[raw] * 100)}% diterapkan.`;
+        status.className = 'text-xs font-semibold -mt-2 min-h-[16px] text-emerald-700';
+      } else {
+        state.promoCode = null;
+        status.textContent = 'Kode belum dikenali. Coba PAGI15 atau HEMAT10.';
+        status.className = 'text-xs font-semibold -mt-2 min-h-[16px] text-coral';
+      }
+      renderCart();
+    });
+
+    // Copy Promo Top Bar
+    document.getElementById('copy-promo-top').addEventListener('click', () => {
+      const code = 'PAGI15';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      } else {
+        const temp = document.createElement('input');
+        temp.value = code;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      document.getElementById('promo-input').value = code;
+      showToast('Kode PAGI15 disalin!');
+    });
+
+    // Checkout Simulation Modal
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      const totalText = document.getElementById('cart-total').textContent;
+      const randNum = 'PC-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('order-number').textContent = randNum;
+      document.getElementById('order-total-modal').textContent = totalText;
+      closeCart();
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.cart = [];
+      state.promoCode = null;
+      document.getElementById('promo-input').value = '';
+      document.getElementById('promo-status').textContent = '';
+      renderCart();
+    });
+
+    // FAQ Accordion
+    document.getElementById('faq-list').addEventListener('click', (e) => {
+      const toggle = e.target.closest('.faq-toggle');
+      if (!toggle) return;
+      const item = toggle.closest('.faq-item');
+      item.classList.toggle('open');
+    });
+
+    // Newsletter
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value.trim();
+      const feedback = document.getElementById('newsletter-feedback');
+      if (!email || !email.includes('@')) {
+        feedback.textContent = 'Mohon masukkan alamat email yang valid.';
+        feedback.className = 'text-sm font-semibold min-h-[20px] text-amber-100';
+        return;
+      }
+      feedback.textContent = `Terima kasih! Voucher PAGI15 siap digunakan untuk ${email}.`;
+      feedback.className = 'text-sm font-semibold min-h-[20px] text-white';
+      document.getElementById('newsletter-email').value = '';
+    });
+
+    // Mobile Menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-nav').classList.add('hidden');
+      });
+    });
+
+    // Init
+    renderProducts();
+    renderMood();
+    calculateSubscription();
+    renderCart();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
